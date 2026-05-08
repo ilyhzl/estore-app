@@ -31,9 +31,22 @@
           <div class="d-flex justify-content-between align-items-center mt-auto">
             <span class="price-text">{{ p.price }} DH</span>
             <button class="btn-buy-gold" (click)="ajouterAuPanier(p)" [disabled]="p.stock <= 0">
-              {{ p.stock > 0 ? 'ACHETER' : 'ÉPUISÉ' }}
+              {{ p.stock > 0 ? 'ACHETER' : 'RUPTURE DE STOCK' }}
             </button>
           </div>
+
+          <div class="stock-wrapper mb-3">
+            <small class="text-white-50">DISPONIBILITÉ : </small>
+            <span [ngClass]="p.stock > 0 ? 'stock-ok' : 'stock-out'">
+    {{ p.stock > 0 ? p.stock + ' EN RÉSERVE' : 'RUPTURE DE STOCK' }}
+  </span>
+          </div>
+
+          <button class="btn-buy-gold w-100 py-3"
+                  (click)="ajouterAuPanier(p)"
+                  [disabled]="p.stock <= 0">
+            {{ p.stock > 0 ? 'ACHETER' : 'ÉPUISÉ' }}
+          </button>
         </div>
       </div>
     </div>

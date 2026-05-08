@@ -49,4 +49,5 @@ public class CartController {
     public void removeFromCart(@PathVariable Long id) {
         cartItemRepository.deleteById(id);
     }
+
 }

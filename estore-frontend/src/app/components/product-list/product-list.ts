@@ -37,6 +37,12 @@ export class ProductListComponent implements OnInit {
       alert("Désolé, ce produit est en rupture de stock !");
       return;
     }
+  this.productService.addToCart(p.id, 1).subscribe({
+    next: () => {
+      p.stock--;
+      alert(p.name + " ajouté !");
+    }
+  });
 
     this.productService.addToCart(p.id, 1).subscribe({
       next: () => {

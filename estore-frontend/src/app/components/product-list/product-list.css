@@ -49,3 +49,22 @@
 
 .extra-small { font-size: 0.7rem; color: #666; }
 .badge-category { font-size: 0.6rem; color: #c5a059; border: 1px solid #c5a059; padding: 2px 8px; border-radius: 4px; }
+.stock-wrapper {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.stock-ok {
+  color: #10b981; /* Khder (En stock) */
+  border: 1px solid #10b981;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.stock-out {
+  color: #ef4444; /* Hmer (Rupture) */
+  border: 1px solid #ef4444;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
