@@ -1,0 +1,41 @@
+.text-gold { color: #c5a059 !important; }
+.letter-spacing-2 { letter-spacing: 2px; }
+.letter-spacing-1 { letter-spacing: 1px; }
+
+.btn-back { color: #c5a059; font-weight: 600; font-size: 0.8rem; }
+
+.card-lux-form {
+  background: #111;
+  border: 1px solid rgba(197, 160, 89, 0.2);
+  border-radius: 0;
+}
+
+.lux-input {
+  width: 100%;
+  background: #000 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: white !important;
+  padding: 15px;
+  font-size: 0.8rem;
+  border-radius: 0;
+}
+.lux-input:focus { border-color: #c5a059 !important; outline: none; }
+
+.btn-gold-pro {
+  background: #c5a059;
+  color: #000;
+  border: none;
+  padding: 15px;
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  transition: 0.3s;
+}
+.btn-gold-pro:hover { background: #fff; transform: translateY(-3px); }
+
+.review-item {
+  background: #0d0d0d;
+  border-left: 3px solid #c5a059;
+}
+
+.extra-small { font-size: 0.7rem; }

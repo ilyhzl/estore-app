@@ -1,0 +1,51 @@
+/* 1. L-Frame dyal l-image (Muhim bzaf bach mat-3w-ej-ch) */
+.img-frame {
+  height: 250px; /* T-oul m-7doud */
+  background: #ffffff; /* Khlfia bida l-tsawr k-t-ji mzn */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.img-frame img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain; /* HADI HIYA LI KAT-7IED L-3WAJ */
+  transition: 0.5s ease;
+}
+
+.img-frame:hover img { transform: scale(1.1); }
+
+/* 2. L-Overlay mlli t-hover-i */
+.overlay-text {
+  position: absolute; inset: 0; background: rgba(197, 160, 89, 0.8);
+  color: #000; display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 0.8rem; opacity: 0; transition: 0.3s;
+}
+.img-frame:hover .overlay-text { opacity: 1; }
+
+/* 3. L-Alwan Luxury Gold */
+.luxury-dark-card { background: #0d0d0d !important; border: 1px solid #1a1a1a !important; }
+.luxury-dark-card:hover { border-color: #c5a059 !important; }
+
+.price-text { color: #10b981; font-weight: 800; font-size: 1.1rem; }
+
+.btn-buy-gold {
+  background: #c5a059 !important; color: #000 !important; border: none;
+  padding: 10px 20px; font-weight: 800; font-size: 0.7rem; letter-spacing: 1px;
+  transition: 0.3s;
+}
+.btn-buy-gold:hover:not(:disabled) { background: #fff !important; transform: translateY(-2px); }
+
+.hover-pill { cursor: pointer; color: rgba(255,255,255,0.5); font-weight: 600; padding: 10px; transition: 0.3s; border-bottom: 2px solid transparent; }
+.hover-pill:hover, .hover-pill.active { color: #c5a059 !important; border-bottom-color: #c5a059; }
+
+.search-luxury { background: none; border: none; border-bottom: 1px solid #333; width: 100%; max-width: 400px; color: #fff; text-align: center; padding: 10px; }
+.search-luxury:focus { outline: none; border-bottom-color: #c5a059; }
+
+.extra-small { font-size: 0.7rem; color: #666; }
+.badge-category { font-size: 0.6rem; color: #c5a059; border: 1px solid #c5a059; padding: 2px 8px; border-radius: 4px; }

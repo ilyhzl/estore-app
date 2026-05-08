@@ -1,0 +1,55 @@
+<div class="container py-5">
+  <div class="row g-5">
+
+
+    <div class="col-lg-8">
+      <h2 class="fw-bold mb-5 border-bottom border-secondary pb-3">VOTRE SÉLECTION</h2>
+
+      <div *ngIf="cartItems.length === 0" class="text-center py-5">
+        <h4 class="opacity-50">Votre panier est encore vide...</h4>
+        <a routerLink="/" class="btn btn-outline-light rounded-0 mt-3 px-5">DÉCOUVRIR LA COLLECTION</a>
+      </div>
+
+      <!-- Card dyal koul produit -->
+      <div class="mb-4 p-4 luxury-item-row" *ngFor="let item of cartItems">
+        <div class="d-flex align-items-center gap-4">
+          <img [src]="item.product.imageUrl" class="img-cart-lux" alt="...">
+          <div class="flex-grow-1">
+            <h5 class="fw-bold mb-1">{{ item.product.name.toUpperCase() }}</h5>
+            <p class="small text-white-50 mb-0">Quantité: {{ item.quantity }}</p>
+          </div>
+          <div class="text-end">
+            <div class="fw-bold mb-2">{{ item.product.price * item.quantity }} DH</div>
+            <button (click)="supprimer(item.id)" class="btn-delete-lux">Supprimer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="col-lg-4" *ngIf="cartItems.length > 0">
+      <div class="card-summary p-5 sticky-top" style="top: 120px;">
+        <h4 class="fw-bold mb-4">RÉSUMÉ</h4>
+        <div class="d-flex justify-content-between mb-3 opacity-75">
+          <span>Sous-total</span>
+          <span>{{ total }} DH</span>
+        </div>
+        <div class="d-flex justify-content-between mb-3 opacity-75">
+          <span>Livraison</span>
+          <span class="text-gold">OFFERTE</span>
+        </div>
+        <hr class="border-secondary my-4">
+        <div class="d-flex justify-content-between h4 fw-bold mb-5">
+          <span>TOTAL</span>
+          <span class="text-gold">{{ total }} DH</span>
+        </div>
+
+        <button class="btn-gold-buy w-100 py-3 mb-3" routerLink="/checkout">
+          PASSER À LA CAISSE
+        </button>
+        <p class="extra-small text-center opacity-50">PAIEMENT SÉCURISÉ & LIVRAISON EXPRESS</p>
+      </div>
+    </div>
+
+  </div>
+</div>

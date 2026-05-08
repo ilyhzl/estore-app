@@ -1,0 +1,29 @@
+<div class="main-wrapper" style="background-color: #000; min-height: 100vh;">
+
+
+  <nav class="navbar navbar-expand-lg sticky-top py-4" style="background: #000; border-bottom: 1px solid rgba(197,160,89,0.3);">
+    <div class="container">
+      <a class="navbar-brand fw-bold fs-3" routerLink="/" style="color: #c5a059; letter-spacing: 2px;">LuxeNode</a>
+
+      <div class="ms-auto d-flex align-items-center gap-4">
+        <a class="nav-lux" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">COLLECTION</a>
+        <a class="nav-lux" routerLink="/cart" routerLinkActive="active">PANIER</a>
+        <a *ngIf="!currentUser" class="nav-lux" routerLink="/login">CONNEXION</a>
+
+        <div *ngIf="currentUser" class="d-flex align-items-center gap-3 border-start ps-3 border-secondary">
+          <span class="small fw-bold" style="color: #c5a059;">{{ currentUser.fullName.toUpperCase() }}</span>
+          <button (click)="deconnecter()" class="btn-exit-lux">✕</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- L-MOU7TAWA -->
+  <main class="container py-5">
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer class="py-5 text-center opacity-50" style="border-top: 1px solid #222;">
+    <p class="small text-white">© 2026 E-Store | Ilham Houzal & Wissal Kachani</p>
+  </footer>
+</div>

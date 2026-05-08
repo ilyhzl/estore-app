@@ -1,0 +1,75 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+
+      <div class="checkout-box p-5 shadow-lg animate__animated animate__fadeIn">
+
+        <div class="d-flex justify-content-center align-items-center gap-3 mb-5">
+          <div class="step-pill" [class.active]="etape === 1">LIVRAISON</div>
+          <div class="step-line"></div>
+          <div class="step-pill" [class.active]="etape === 2">PAIEMENT</div>
+        </div>
+
+        <div *ngIf="etape === 1" class="animate__animated animate__fadeIn">
+          <h3 class="text-gold mb-4 fw-bold">OÙ LIVRER VOTRE COMMANDE ?</h3>
+          <input type="text" class="lux-input mb-3" placeholder="ADRESSE (RUE, N°)" #adr autocomplete="off">
+          <div class="row g-2 mb-3">
+            <div class="col-7"><input type="text" class="lux-input" placeholder="VILLE" #ville autocomplete="off"></div>
+            <div class="col-5"><input type="tel" class="lux-input" placeholder="TÉLÉPHONE" #tel autocomplete="off"></div>
+          </div>
+          <button class="btn-gold-pro w-100 py-3 mt-4" (click)="passerAuPaiement(adr.value, ville.value, tel.value)">
+            CONTINUER VERS LE PAIEMENT
+          </button>
+        </div>
+
+        <div *ngIf="etape === 2" class="animate__animated animate__fadeIn">
+
+          <h2 class="fw-bold text-white mb-2">Configurez votre carte</h2>
+
+
+          <div class="d-flex gap-2 mb-4 align-items-center">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa" height="15">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" height="22">
+          </div>
+
+          <div class="netflix-form">
+
+            <div class="mb-2">
+              <input type="text" placeholder="Numéro de carte" class="form-control n-input" autocomplete="off">
+            </div>
+
+            <div class="d-flex gap-2 mb-2">
+              <div class="flex-grow-1">
+                <input type="text" placeholder="Date d'expiration (MM/YY)" class="form-control n-input" autocomplete="off">
+              </div>
+              <div style="width: 140px;">
+                <input type="password" placeholder="CVV" class="form-control n-input" autocomplete="new-password">
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <input type="text" placeholder="Nom figurant sur la carte" class="form-control n-input" autocomplete="off">
+            </div>
+
+            <div class="summary-box-netflix d-flex justify-content-between align-items-center p-3 mb-4">
+              <div>
+                <p class="fw-bold mb-0 text-white small">RÉSUMÉ DE LA COMMANDE</p>
+                <p class="h4 fw-bold text-gold mb-0">{{ totalPanier }} DH</p>
+              </div>
+              <a routerLink="/cart" class="text-white-50 small text-decoration-underline">Détails</a>
+            </div>
+
+            <button class="btn-gold-pro w-100 py-3 fw-bold fs-5 shadow" (click)="confirmerPaiement()">
+              CONFIRMER LE PAIEMENT
+            </button>
+
+            <button (click)="etape = 1" class="btn btn-link text-white-50 w-100 mt-4 small text-decoration-none">
+              ← Revenir à l'adresse de livraison
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,40 @@
+.checkout-box { background: #000; border: 1px solid #222; border-radius: 8px; }
+
+.n-input {
+  background-color: #ffffff !important;
+  border: 1px solid #8c8c8c !important;
+  color: #000000 !important;
+  border-radius: 2px !important;
+  padding: 15px !important;
+  font-size: 1rem !important;
+}
+.n-input::placeholder { color: #8c8c8c !important; }
+.n-input:focus { border-color: #0071eb !important; box-shadow: none !important; }
+
+.summary-box-netflix {
+  background-color: #1a1a1a;
+  border: 1px solid #333;
+}
+
+.lux-input {
+  background: #000 !important;
+  border: 1px solid #333 !important;
+  color: #fff !important;
+  padding: 15px;
+  width: 100%;
+  border-radius: 4px;
+}
+
+.btn-gold-pro {
+  background: #c5a059 !important;
+  color: #000 !important;
+  border: none;
+  font-weight: 800;
+  transition: 0.3s;
+  border-radius: 4px;
+}
+.btn-gold-pro:hover { background: #fff !important; transform: scale(1.02); }
+
+.step-pill { font-size: 0.7rem; color: #444; font-weight: bold; }
+.step-pill.active { color: #c5a059; }
+.step-line { width: 30px; height: 1px; background: #333; }

@@ -1,0 +1,17 @@
+/* FORCER LE NOIR TOTAL */
+html, body {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+
+.bg-light, .bg-white {
+  background-color: transparent !important;
+}
+
+.container, .container-fluid {
+  background-color: transparent !important;
+}

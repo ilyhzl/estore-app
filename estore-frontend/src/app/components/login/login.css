@@ -1,0 +1,87 @@
+.login-page-container {
+  min-height: 85vh;
+  padding: 40px 0;
+}
+
+.login-lux-card {
+  width: 100%;
+  max-width: 480px;
+  background: #111 !important;
+  border: 1px solid rgba(197, 160, 89, 0.2) !important;
+  border-radius: 0 !important;
+}
+
+.lux-icon-box {
+  width: 60px; height: 60px;
+  border: 1px solid #c5a059;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem;
+  border-radius: 0;
+}
+
+.label-lux {
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: #666;
+  letter-spacing: 2px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.lux-input-field {
+  width: 100%;
+  background: #000 !important;
+  border: 1px solid #333 !important;
+  color: #fff !important;
+  padding: 15px;
+  border-radius: 0;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  transition: 0.3s;
+}
+
+.lux-input-field:focus {
+  border-color: #c5a059 !important;
+  outline: none;
+}
+
+.btn-gold-lux {
+  background: #c5a059;
+  color: #000;
+  border: none;
+  font-weight: 900;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  transition: 0.3s;
+}
+
+.btn-gold-lux:hover {
+  background: #fff;
+  transform: translateY(-3px);
+}
+
+.text-gold { color: #c5a059 !important; }
+.extra-small { font-size: 0.7rem; letter-spacing: 1px; }
+
+/* Animation simple */
+.animate__fadeIn { animation: fadeIn 0.8s; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.error-box-lux {
+  background-color: rgba(255, 77, 77, 0.1);
+  border: 1px solid #ff4d4d;
+  color: #ff4d4d;
+  padding: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 20px;
+  letter-spacing: 0.5px;
+  border-radius: 4px;
+}
+
+@keyframes shakeX {
+  from, to { transform: translate3d(0, 0, 0); }
+  10%, 30%, 50%, 70%, 90% { transform: translate3d(-5px, 0, 0); }
+  20%, 40%, 60%, 80% { transform: translate3d(5px, 0, 0); }
+}
+.animate__shakeX { animation: shakeX 0.5s; }

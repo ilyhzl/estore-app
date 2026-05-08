@@ -1,0 +1,62 @@
+<div class="container py-5">
+
+  <a class="btn-back mb-5 d-inline-block text-decoration-none" routerLink="/">
+    ← RETOUR AU CATALOGUE
+  </a>
+
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+
+
+      <div class="text-center mb-5">
+        <h1 class="text-gold display-4 fw-bold">Espace Avis Clients</h1>
+        <p class="text-muted small letter-spacing-2">VOTRE EXPÉRIENCE NOUS EST PRÉCIEUSE</p>
+      </div>
+
+      <div class="card-lux-form p-5 mb-5 shadow-lg">
+        <h4 class="text-white mb-4 text-center">LAISSER UN COMMENTAIRE</h4>
+
+        <div class="mb-3">
+          <input type="text" class="lux-input" placeholder="VOTRE NOM" #username>
+        </div>
+
+        <div class="mb-3">
+          <select class="lux-input" #rating>
+            <option value="5">⭐⭐⭐⭐⭐ EXCELLENT</option>
+            <option value="4">⭐⭐⭐⭐ TRÈS BIEN</option>
+            <option value="3">⭐⭐⭐ BIEN</option>
+            <option value="2">⭐⭐ MOYEN</option>
+            <option value="1">⭐ MAUVAIS</option>
+          </select>
+        </div>
+
+        <div class="mb-4">
+          <textarea class="lux-input" rows="4" placeholder="VOTRE MESSAGE..." #comment></textarea>
+        </div>
+
+        <button class="btn-gold-pro w-100" (click)="posterAvis(username.value, rating.value, comment.value)">
+          PUBLIER
+        </button>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mb-4 border-bottom border-secondary pb-3">
+        <h4 class="text-gold fw-bold mb-0">AVIS CLIENTS ({{ reviews.length }})</h4>
+      </div>
+
+      <div *ngIf="reviews.length === 0" class="text-center py-5 opacity-50">
+        <p>Aucun avis n'a encore été déposé pour ce produit.</p>
+      </div>
+
+      <!-- Boucle Avis -->
+      <div class="review-item mb-4 p-4 shadow-sm" *ngFor="let r of reviews">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="fw-bold text-white letter-spacing-1">{{ r.username.toUpperCase() }}</span>
+          <span class="text-gold">{{ r.rating }}/5 ★</span>
+        </div>
+        <p class="text-white-50 small mb-1">"{{ r.comment }}"</p>
+        <div class="extra-small text-muted mt-2 italic">{{ r.date | date:'dd MMM yyyy' }}</div>
+      </div>
+
+    </div>
+  </div>
+</div>
