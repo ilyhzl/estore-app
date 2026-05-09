@@ -8,6 +8,7 @@
       <div class="ms-auto d-flex align-items-center gap-4">
         <a class="nav-lux" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">COLLECTION</a>
         <a class="nav-lux" routerLink="/cart" routerLinkActive="active">PANIER</a>
+        <a *ngIf="currentUser?.email === 'admin@estore.com'" class="nav-lux text-gold fw-bold" routerLink="/admin" routerLinkActive="active">ADMIN</a>
         <a *ngIf="!currentUser" class="nav-lux" routerLink="/login">CONNEXION</a>
 
         <div *ngIf="currentUser" class="d-flex align-items-center gap-3 border-start ps-3 border-secondary">
