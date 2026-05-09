@@ -23,13 +23,14 @@ public class CartController {
 
     @PostMapping("/add")
     public CartItem addToCart(@RequestBody CartItem item) {
-
-        Product product = productRepository.findById(item.getProduct().getId()).orElseThrow();
-
+        Product product = productRepository.findById(item.getProduct().getId())
+                .orElseThrow(() -> new RuntimeException("Produit non trouvé"));
 
         if (product.getStock() > 0) {
-            product.setStock(product.getStock() - item.getQuantity());
+            product.setStock(product.getStock() - 1);
             productRepository.save(product);
+        } else {
+            throw new RuntimeException("Rupture de stock !");
         }
 
         return cartItemRepository.save(item);

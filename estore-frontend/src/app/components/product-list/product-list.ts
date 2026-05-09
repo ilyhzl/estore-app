@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { ProductService } from '../../services/product';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-product-list',
@@ -19,9 +20,7 @@ export class ProductListComponent implements OnInit {
   constructor(private productService: ProductService) {}
 
   ngOnInit(): void {
-    this.productService.getProducts().subscribe((data: any) => {
-      this.products = data;
-    });
+    this.productService.getProducts().subscribe(data => this.products = data);
   }
 
   get filteredProducts() {
@@ -34,24 +33,17 @@ export class ProductListComponent implements OnInit {
 
   ajouterAuPanier(p: any) {
     if (p.stock <= 0) {
-      alert("Désolé, ce produit est en rupture de stock !");
+      Swal.fire({ icon: 'info', title: 'Épuisé', text: 'Bientôt de retour en stock !', background: '#111', color: '#fff' });
       return;
     }
-  this.productService.addToCart(p.id, 1).subscribe({
-    next: () => {
-      p.stock--;
-      alert(p.name + " ajouté !");
-    }
-  });
 
     this.productService.addToCart(p.id, 1).subscribe({
       next: () => {
-        p.stock--;
-        alert(p.name + " ajouté au panier !");
-      },
-      error: (err: any) => {
-        console.error("Erreur stock:", err);
-        alert("Erreur lors de l'ajout au panier.");
+        p.stock--; // Update local
+        Swal.fire({
+          toast: true, position: 'top-end', icon: 'success', title: 'Ajouté !',
+          showConfirmButton: false, timer: 1500, background: '#111', color: '#c5a059'
+        });
       }
     });
   }

@@ -1,7 +1,46 @@
-.luxury-item-row { background: #0d0d0d; border: 1px solid #222; }
-.img-cart-lux { width: 80px; height: 100px; object-fit: cover; background: #fff; }
-.btn-delete-lux { background: none; border: none; color: #ff4d4d; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; padding: 0; }
+.luxury-item-row {
+  background: #0d0d0d !important;
+  border: 1px solid #1a1a1a;
+  border-radius: 0;
+}
 
-.card-summary { background: #111; border: 1px solid rgba(197,160,89,0.3); border-radius: 0; }
-.btn-gold-buy { background: #c5a059; color: #000; border: none; font-weight: 800; letter-spacing: 2px; font-size: 0.85rem; transition: 0.3s; }
-.btn-gold-buy:hover { background: #fff; transform: translateY(-3px); }
+.img-cart-lux {
+  width: 80px;
+  height: 100px;
+  object-fit: contain;
+  background: #fff;
+  padding: 5px;
+}
+
+.btn-delete-lux {
+  background: none;
+  border: none;
+  color: #ff4d4d !important;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.card-summary {
+  background: #111 !important;
+  border: 1px solid rgba(197, 160, 89, 0.3) !important;
+  border-radius: 0;
+}
+
+.btn-gold-buy {
+  background: #c5a059 !important;
+  color: #000 !important;
+  border: none;
+  font-weight: 800;
+  letter-spacing: 2px;
+  font-size: 0.85rem;
+  transition: 0.3s;
+}
+
+.btn-gold-buy:hover {
+  background: #fff !important;
+  transform: translateY(-3px);
+}
+
+.text-gold { color: #c5a059 !important; }
+.btn-outline-gold { border: 1px solid #c5a059; color: #c5a059; border-radius: 0; }
