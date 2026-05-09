@@ -45,7 +45,7 @@ export class ProductDetailComponent implements OnInit {
 
     this.productService.addReview(newReview).subscribe(() => {
       alert("✅ Avis publié avec succès !");
-      this.chargerAvis(); // Re-charger la liste
+      this.chargerAvis();
     });
   }
 }
