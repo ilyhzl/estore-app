@@ -28,18 +28,25 @@ export class LoginComponent {
 
   submit() {
     this.errorMessage = '';
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    this.email = this.email.trim();
+    this.password = this.password.trim();
 
     if (!this.email || !this.password || (!this.isLoginMode && !this.fullName)) {
       this.errorMessage = "❌ Veuillez remplir tous les champs.";
       return;
     }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(this.email)) {
       this.errorMessage = "❌ Format de l'email invalide.";
       return;
     }
 
-    if (this.isLoginMode) { this.connecter(); } else { this.enregistrer(); }
+    if (this.isLoginMode) {
+      this.connecter();
+    } else {
+      this.enregistrer();
+    }
   }
 
   connecter() {
@@ -58,7 +65,7 @@ export class LoginComponent {
               this.router.navigate(['/']).then(() => window.location.reload());
             });
           } else {
-            this.errorMessage = "❌ Identifiants incorrects.";
+            this.errorMessage = "❌ Email ou mot de passe incorrect.";
           }
         },
         error: () => this.errorMessage = "❌ Erreur de connexion au serveur."
@@ -67,14 +74,27 @@ export class LoginComponent {
 
   enregistrer() {
     const newUser = { email: this.email, password: this.password, fullName: this.fullName };
-    this.http.post('http://localhost:8081/api/auth/register', newUser).subscribe({
-      next: () => {
-        Swal.fire({ title: 'Compte créé !', text: 'Vous pouvez vous connecter.', icon: 'success', background: '#111', color: '#c5a059' });
-        this.isLoginMode = true;
-      },
-      error: (err: any) => {
-        this.errorMessage = err.error?.error || "❌ Erreur lors de l'inscription.";
-      }
-    });
+
+    this.http.post('http://localhost:8081/api/auth/register', newUser)
+      .subscribe({
+        next: () => {
+          Swal.fire({
+            icon: 'success',
+            title: 'Compte créé !',
+            text: 'Vous pouvez maintenant vous connecter.',
+            background: '#111',
+            color: '#c5a059',
+            confirmButtonColor: '#c5a059'
+          });
+          this.isLoginMode = true;
+        },
+        error: (err) => {
+          if (err.status === 400 && err.error && err.error.error) {
+            this.errorMessage = "❌ " + err.error.error;
+          } else {
+            this.errorMessage = "❌ Problème lors de l'inscription.";
+          }
+        }
+      });
   }
 }

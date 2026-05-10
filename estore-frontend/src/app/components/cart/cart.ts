@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { ProductService } from '../../services/product';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-cart',
@@ -37,21 +38,32 @@ export class CartComponent implements OnInit {
     });
   }
 
+
   allerAuPaiement() {
     const user = localStorage.getItem('user');
 
     if (!user) {
-      alert("⚠️ Veuillez vous connecter pour finaliser votre commande !");
-      this.router.navigate(['/login']);
+      Swal.fire({
+        icon: 'warning',
+        title: 'Connexion requise',
+        text: 'Veuillez vous connecter pour finaliser votre commande !',
+        background: '#0d0d0d',
+        color: '#fff',
+        confirmButtonColor: '#c5a059',
+        confirmButtonText: 'Se connecter'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          this.router.navigate(['/login']);
+        }
+      });
     } else {
       this.router.navigate(['/checkout']);
     }
   }
 
   validerCommande() {
-    if (confirm("Voulez-vous vraiment valider cette commande de " + this.total + " DH ?")) {
+    if (confirm("Voulez-vous vraiment valider cette commande ?")) {
       this.productService.clearCart().subscribe(() => {
-        alert("Commande validée avec succès ! Merci pour votre achat.");
         this.chargerPanier();
       });
     }

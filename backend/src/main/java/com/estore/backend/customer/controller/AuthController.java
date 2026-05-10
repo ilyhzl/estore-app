@@ -28,13 +28,8 @@ public class AuthController {
 
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody User user) {
-
         if (userRepository.findByEmail(user.getEmail()).isPresent()) {
-            return ResponseEntity.badRequest().body("{\"error\": \"Cet email est déjà utilisé par un autre compte.\"}");
-        }
-
-        if (user.getEmail().contains("@gmal.com")) {
-            return ResponseEntity.badRequest().body("{\"error\": \"Email invalide. Vouliez-vous dire @gmail.com ?\"}");
+            return ResponseEntity.badRequest().body("{\"error\": \"Désolé, cet email est déjà utilisé.\"}");
         }
 
         User savedUser = userRepository.save(user);

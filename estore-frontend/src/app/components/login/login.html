@@ -1,45 +1,44 @@
 <div class="login-page-container d-flex align-items-center justify-content-center">
-
   <div class="card login-lux-card shadow-lg border-0 animate__animated animate__fadeIn">
     <div class="card-body p-5">
 
-
       <div class="text-center mb-5">
-
         <h2 class="text-gold fw-bold" style="font-family: 'Playfair Display'; letter-spacing: 2px;">
           {{ isLoginMode ? 'CONNEXION' : 'INSCRIPTION' }}
         </h2>
         <p class="text-white-50 small mt-2">ESPACE CLIENT PRIVILÉGIÉ</p>
       </div>
 
-      <form (submit)="submit(); $event.preventDefault()">
+      <!-- ⚠️ ZIDNA autocomplete="off" HNA BACH MAY-T-KH-LBET-CH CHROME -->
+      <form (submit)="submit(); $event.preventDefault()" autocomplete="off">
 
         <div class="mb-4" *ngIf="!isLoginMode">
           <label class="label-lux">NOM COMPLET</label>
-          <input type="text" class="lux-input-field" [(ngModel)]="fullName" name="fullName" placeholder="VOTRE NOM" required>
+          <input type="text" class="lux-input-field" [(ngModel)]="fullName" name="fullName"
+                 placeholder="VOTRE NOM" autocomplete="off">
         </div>
 
         <div class="mb-4">
           <label class="label-lux">ADRESSE EMAIL</label>
-          <input type="email" class="lux-input-field" [(ngModel)]="email" name="email"  required>
+          <input type="email" class="lux-input-field" [(ngModel)]="email" name="email"
+                  autocomplete="new-password">
+
         </div>
 
         <div class="mb-5">
           <label class="label-lux">MOT DE PASSE</label>
-          <input type="password" class="lux-input-field" [(ngModel)]="password" name="password"  required>
+          <input type="password" class="lux-input-field" [(ngModel)]="password" name="password"
+                  autocomplete="new-password">
         </div>
 
-        <div *ngIf="errorMessage" class="error-box-lux animate__animated animate__shakeX">
+        <div *ngIf="errorMessage" class="error-box-lux animate__shakeX">
           {{ errorMessage }}
         </div>
-
-
 
         <button type="submit" class="btn-gold-lux w-100 py-3 shadow">
           {{ isLoginMode ? 'SE CONNECTER' : "CRÉER MON COMPTE" }}
         </button>
       </form>
-
 
       <div class="text-center mt-5">
         <p class="small text-white-50">
@@ -48,11 +47,7 @@
             {{ isLoginMode ? "S'INSCRIRE" : "SE CONNECTER" }}
           </a>
         </p>
-        <hr class="border-secondary opacity-25">
-        <a routerLink="/" class="extra-small text-white-50 text-decoration-none">← RETOUR À LA COLLECTION</a>
       </div>
-
     </div>
   </div>
-
 </div>

@@ -1,0 +1,20 @@
+.btn-gold-action {
+  background: #c5a059 !important;
+  color: #000 !important;
+  border: none;
+  font-weight: 800;
+  letter-spacing: 2px;
+  transition: 0.3s;
+}
+.btn-gold-action:hover { background: #fff !important; transform: scale(1.02); }
+
+.lux-input-field {
+  background: #000 !important;
+  border: 1px solid #333 !important;
+  color: #fff !important;
+  width: 100%;
+  padding: 12px;
+  font-size: 0.8rem;
+  border-radius: 0;
+}
+.label-lux { font-size: 0.65rem; color: #666; font-weight: bold; letter-spacing: 1px; display: block; margin-bottom: 5px; }
